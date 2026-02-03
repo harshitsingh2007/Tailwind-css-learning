@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Pricing Tiers Grid</title>
+    <link rel="stylesheet" href="./output.css" />
+  </head>
+  <body class="min-h-dvh bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 px-4 py-12">
+    <main class="mx-auto max-w-5xl space-y-8">
+      <header class="text-center space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Plans built to scale</h1>
+        <p class="text-slate-600 dark:text-slate-400">Start free and upgrade as team usage grows.</p>
+      </header>
+      <section class="grid gap-6 md:grid-cols-3" aria-label="Pricing options">
+        <article class="flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+          <div class="space-y-4">
+            <h2 class="text-lg font-semibold">Hobby</h2>
+            <p class="text-3xl font-extrabold">$0<span class="text-sm font-normal text-slate-500">/mo</span></p>
+            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+              <li>Up to 3 static deployments</li>
+              <li>Automated HTTPS certificates</li>
+              <li>Community discussion support</li>
+            </ul>
+          </div>
+          <a href="#hobby" class="mt-6 inline-flex justify-center rounded-lg border border-slate-300 dark:border-slate-700 px-4 py-2.5 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Choose Hobby</a>
+        </article>
+        <article class="flex flex-col justify-between rounded-2xl border-2 border-sky-500 bg-white dark:bg-slate-900 p-6 shadow-sm">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg font-semibold">Pro</h2>
+              <span class="rounded-full bg-sky-100 dark:bg-sky-900/50 px-2.5 py-0.5 text-xs font-semibold text-sky-700 dark:text-sky-300">Popular</span>
+            </div>
+            <p class="text-3xl font-extrabold">$20<span class="text-sm font-normal text-slate-500">/mo</span></p>
+            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+              <li>Unlimited preview branches</li>
+              <li>Edge caching &amp; analytics</li>
+              <li>Email &amp; priority queue</li>
+            </ul>
+          </div>
+          <a href="#pro" class="mt-6 inline-flex justify-center rounded-lg bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-sky-500">Start Pro</a>
+        </article>
+        <article class="flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+          <div class="space-y-4">
+            <h2 class="text-lg font-semibold">Enterprise</h2>
+            <p class="text-3xl font-extrabold">$99<span class="text-sm font-normal text-slate-500">/mo</span></p>
+            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+              <li>SAML SSO &amp; role permissions</li>
+              <li>Dedicated isolated runners</li>
+              <li>99.99% uptime SLA</li>
+            </ul>
+          </div>
+          <a href="#enterprise" class="mt-6 inline-flex justify-center rounded-lg border border-slate-300 dark:border-slate-700 px-4 py-2.5 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Contact Team</a>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
