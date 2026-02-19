@@ -1,2 +1,41 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand: #0284c7;
+  --color-brand-dark: #38bdf8;
+}
+
+:root {
+  color-scheme: light dark;
+  accent-color: light-dark(var(--color-brand), var(--color-brand-dark));
+}
+
+@layer components {
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 38px;
+    padding-inline: 1rem;
+    padding-block: 0.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    background-color: var(--color-brand);
+    color: #ffffff;
+  }
+
+  .btn-primary:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-card {
+    transition: transform 160ms ease-out, border-color 160ms ease-out;
+  }
+
+  .motion-card:hover {
+    transform: translateY(-2px);
+  }
+}
