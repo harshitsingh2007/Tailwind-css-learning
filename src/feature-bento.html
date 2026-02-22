@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Feature Bento Grid</title>
+    <link rel="stylesheet" href="./output.css" />
+  </head>
+  <body class="min-h-dvh bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 px-4 py-12">
+    <main class="mx-auto max-w-5xl space-y-6">
+      <h1 class="text-2xl font-bold tracking-tight">Platform Highlights</h1>
+      <section class="grid gap-4 md:grid-cols-3" aria-label="Features">
+        <article class="motion-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 md:col-span-2">
+          <h2 class="text-lg font-semibold">Zero-Config Edge Routing</h2>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+            Serve static assets and edge handlers from regions nearest to each incoming request.
+          </p>
+        </article>
+        <article class="motion-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+          <h2 class="text-lg font-semibold">Strict Type Safety</h2>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+            Shared schema types from API responses straight to React components.
+          </p>
+        </article>
+        <article class="motion-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+          <h2 class="text-lg font-semibold">Instant Previews</h2>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+            Every pull request ships an isolated preview deployment URL.
+          </p>
+        </article>
+        <article class="motion-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 md:col-span-2">
+          <h2 class="text-lg font-semibold">Built-in Observability</h2>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+            Inspect route latency percentiles, error spikes, and cache hit ratios in real time.
+          </p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
