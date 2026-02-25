@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Accessible Contact Form</title>
+    <link rel="stylesheet" href="./output.css" />
+  </head>
+  <body class="min-h-dvh grid place-items-center bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 p-4">
+    <main class="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+      <h1 class="text-xl font-bold">Send a Message</h1>
+      <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">We reply within one business day.</p>
+
+      <form class="mt-5 space-y-4">
+        <div class="space-y-1">
+          <label for="contact-name" class="block text-sm font-semibold">Full Name</label>
+          <input
+            id="contact-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+            class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-sm"
+          />
+        </div>
+        <div class="space-y-1">
+          <label for="contact-email" class="block text-sm font-semibold">Email</label>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-sm"
+          />
+        </div>
+        <div class="space-y-1">
+          <label for="contact-msg" class="block text-sm font-semibold">Message</label>
+          <textarea
+            id="contact-msg"
+            name="message"
+            rows="4"
+            required
+            class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-sm"
+          ></textarea>
+        </div>
+        <label class="inline-flex items-center gap-2 text-sm">
+          <input type="checkbox" required class="h-4 w-4" />
+          <span>Confirm follow-up via email</span>
+        </label>
+        <div>
+          <button type="submit" class="btn-primary w-full">Submit Request</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>
