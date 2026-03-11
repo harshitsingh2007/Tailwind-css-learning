@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Responsive Multi-Column Footer</title>
+    <link rel="stylesheet" href="./output.css" />
+  </head>
+  <body class="min-h-dvh flex flex-col justify-between bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <main class="mx-auto max-w-5xl p-6">
+      <h1 class="text-2xl font-bold">Footer Pattern</h1>
+    </main>
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+      <div class="mx-auto grid max-w-5xl gap-8 px-6 py-10 sm:grid-cols-2 md:grid-cols-4 text-sm">
+        <div class="space-y-2">
+          <p class="font-bold">TailwindLab</p>
+          <p class="text-slate-600 dark:text-slate-400">Reusable Tailwind CSS v4 layout demos.</p>
+        </div>
+        <div>
+          <h2 class="font-semibold mb-2">Pages</h2>
+          <ul class="space-y-1 text-slate-600 dark:text-slate-400">
+            <li><a href="./dashboard-stats.html" class="hover:underline">Dashboard</a></li>
+            <li><a href="./pricing-tiers.html" class="hover:underline">Pricing</a></li>
+            <li><a href="./feature-bento.html" class="hover:underline">Bento Grid</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-semibold mb-2">Components</h2>
+          <ul class="space-y-1 text-slate-600 dark:text-slate-400">
+            <li><a href="./responsive-navbar.html" class="hover:underline">Navbar</a></li>
+            <li><a href="./contact-form.html" class="hover:underline">Contact Form</a></li>
+            <li><a href="./empty-states.html" class="hover:underline">Empty States</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-semibold mb-2">Changelog</h2>
+          <ul class="space-y-1 text-slate-600 dark:text-slate-400">
+            <li><a href="./changelog-timeline.html" class="hover:underline">Release Notes</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
