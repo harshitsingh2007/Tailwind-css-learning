@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Accordion FAQ Demo</title>
+    <link rel="stylesheet" href="./output.css" />
+  </head>
+  <body class="min-h-dvh bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 px-4 py-12">
+    <main class="mx-auto max-w-2xl space-y-8">
+      <header class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Frequently Asked Questions</h1>
+        <p class="text-slate-600 dark:text-slate-400">
+          Native <code class="rounded bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 text-sm">&lt;details&gt;</code> disclosure items allow comparing multiple answers simultaneously and remain searchable via find-in-page.
+        </p>
+      </header>
+
+      <section class="accordion space-y-3" id="faq-accordion" aria-labelledby="faq-heading">
+        <div class="flex items-center justify-between gap-4">
+          <h2 id="faq-heading" class="text-lg font-semibold">Workspace &amp; Billing</h2>
+          <button
+            type="button"
+            id="toggle-all-faq"
+            aria-expanded="false"
+            class="rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            Expand all
+          </button>
+        </div>
+
+        <details open class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+          <summary class="flex cursor-pointer list-none items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
+            <span aria-hidden="true" class="text-sky-600 dark:text-sky-400">+</span>
+            <span>Can team members collaborate across preview branches?</span>
+          </summary>
+          <div class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            Yes. Every pull request generates an immutable preview environment with isolated environment variables and role-based commenter access.
+          </div>
+        </details>
+
+        <details class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+          <summary class="flex cursor-pointer list-none items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
+            <span aria-hidden="true" class="text-sky-600 dark:text-sky-400">+</span>
+            <span>How does usage-based compute billing get calculated?</span>
+          </summary>
+          <div class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            Active CPU execution is metered per second of wall-clock request work rather than idle wait time during upstream fetches.
+          </div>
+        </details>
+
+        <details class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+          <summary class="flex cursor-pointer list-none items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
+            <span aria-hidden="true" class="text-sky-600 dark:text-sky-400">+</span>
+            <span>What export formats are supported for audit logs?</span>
+          </summary>
+          <div class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            Workspace admins can schedule streaming exports in NDJSON format or download signed CSV archives per billing cycle.
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <script>
+      const accordion = document.getElementById('faq-accordion');
+      const toggleAllBtn = document.getElementById('toggle-all-faq');
+      const items = [...accordion.querySelectorAll(':scope > details')];
+
+      function syncExpandButton() {
+        const allOpen = items.every((item) => item.open);
+        toggleAllBtn.setAttribute('aria-expanded', String(allOpen));
+        toggleAllBtn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+      }
+
+      toggleAllBtn.addEventListener('click', () => {
+        const shouldOpen = toggleAllBtn.getAttribute('aria-expanded') !== 'true';
+        for (const item of items) item.open = shouldOpen;
+        syncExpandButton();
+      });
+
+      accordion.addEventListener('toggle', syncExpandButton, { capture: true });
+      syncExpandButton();
+    </script>
+  </body>
+</html>
