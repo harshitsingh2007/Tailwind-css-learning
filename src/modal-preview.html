@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Native Dialog Modal Demo</title>
+    <link rel="stylesheet" href="./output.css" />
+  </head>
+  <body class="min-h-dvh bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 px-4 py-12">
+    <main class="mx-auto max-w-2xl space-y-6">
+      <header class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Environment Controls</h1>
+        <p class="text-slate-600 dark:text-slate-400">
+          Confirmation modal built on native <code class="rounded bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 text-sm">&lt;dialog&gt;</code> with <code class="rounded bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 text-sm">showModal()</code> and safe initial focus.
+        </p>
+      </header>
+
+      <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="font-semibold">Staging Preview Deployment</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400">
+            Last choice: <span id="modal-status" class="font-medium text-slate-900 dark:text-slate-100">None</span>
+          </p>
+        </div>
+        <button
+          type="button"
+          id="open-delete-dialog"
+          class="rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-500"
+        >
+          Revoke preview
+        </button>
+      </section>
+
+      <dialog
+        id="confirm-dialog"
+        closedby="any"
+        aria-labelledby="confirm-title"
+        class="m-auto w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-slate-900 dark:text-slate-100 shadow-xl backdrop:bg-slate-950/60"
+      >
+        <h1 id="confirm-title" class="text-lg font-semibold">Revoke preview environment?</h1>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+          Team members with this link will no longer be able to view the build until a new branch deploy runs.
+        </p>
+        <form method="dialog" class="mt-6 flex justify-end gap-3">
+          <button
+            value="cancel"
+            autofocus
+            class="rounded-lg border border-slate-300 dark:border-slate-700 px-4 py-2 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            Keep preview
+          </button>
+          <button
+            value="revoke"
+            class="rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-500"
+          >
+            Revoke
+          </button>
+        </form>
+      </dialog>
+    </main>
+
+    <script>
+      const dialog = document.getElementById('confirm-dialog');
+      const openBtn = document.getElementById('open-delete-dialog');
+      const statusEl = document.getElementById('modal-status');
+
+      openBtn.addEventListener('click', () => {
+        dialog.showModal();
+      });
+
+      dialog.addEventListener('close', () => {
+        statusEl.textContent = dialog.returnValue || 'Dismissed without choosing';
+        dialog.returnValue = '';
+      });
+
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e) => {
+          const rect = dialog.getBoundingClientRect();
+          return e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom;
+        };
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', (e) => {
+          pressedOutside = outside(e);
+        });
+        dialog.addEventListener('pointerup', (e) => {
+          if (pressedOutside && outside(e)) dialog.close();
+        });
+      }
+    </script>
+  </body>
+</html>
