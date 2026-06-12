@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Breadcrumb Navigation Demo</title>
+    <link rel="stylesheet" href="./output.css" />
+  </head>
+  <body class="min-h-dvh bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 px-4 py-12">
+    <main class="mx-auto max-w-3xl space-y-6">
+      <nav aria-label="Breadcrumb" class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
+        <ol class="flex flex-wrap items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+          <li>
+            <a href="#workspace" class="font-medium hover:text-slate-900 dark:hover:text-slate-100 hover:underline">Workspace</a>
+          </li>
+          <li aria-hidden="true" class="text-slate-400">/</li>
+          <li>
+            <a href="#projects" class="font-medium hover:text-slate-900 dark:hover:text-slate-100 hover:underline">Projects</a>
+          </li>
+          <li aria-hidden="true" class="text-slate-400">/</li>
+          <li>
+            <a href="#storefront" class="font-medium hover:text-slate-900 dark:hover:text-slate-100 hover:underline">Storefront UI</a>
+          </li>
+          <li aria-hidden="true" class="text-slate-400">/</li>
+          <li>
+            <span aria-current="page" class="font-semibold text-slate-900 dark:text-slate-100">Access Tokens</span>
+          </li>
+        </ol>
+      </nav>
+
+      <header class="space-y-1">
+        <h1 class="text-2xl font-bold tracking-tight">Access Tokens</h1>
+        <p class="text-sm text-slate-600 dark:text-slate-400">
+          Structured landmark breadcrumbs using ordered lists and <code class="rounded bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 text-xs">aria-current="page"</code>.
+        </p>
+      </header>
+    </main>
+  </body>
+</html>
