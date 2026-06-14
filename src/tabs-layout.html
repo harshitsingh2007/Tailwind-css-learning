@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Accessible Tabs Demo</title>
+    <link rel="stylesheet" href="./output.css" />
+  </head>
+  <body class="min-h-dvh bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 px-4 py-12">
+    <main class="mx-auto max-w-3xl space-y-6">
+      <header class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Service Telemetry</h1>
+        <p class="text-slate-600 dark:text-slate-400">
+          Single-row horizontally scrollable tablist with keyboard arrow navigation and border-bottom selected state indicator.
+        </p>
+      </header>
+
+      <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+        <div
+          role="tablist"
+          aria-label="Telemetry views"
+          class="flex overflow-x-auto border-b border-slate-200 dark:border-slate-800 px-4 gap-2"
+        >
+          <button
+            type="button"
+            role="tab"
+            id="tab-overview"
+            aria-selected="true"
+            tabindex="0"
+            class="tab-trigger shrink-0 px-3 py-3 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
+          >
+            Overview
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-requests"
+            aria-selected="false"
+            tabindex="-1"
+            class="tab-trigger shrink-0 px-3 py-3 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
+          >
+            Requests &amp; Errors
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-latency"
+            aria-selected="false"
+            tabindex="-1"
+            class="tab-trigger shrink-0 px-3 py-3 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
+          >
+            P95 Latency
+          </button>
+        </div>
+
+        <div role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+          <div class="p-6 space-y-2">
+            <h2 class="font-semibold">Cluster Health</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">All 4 edge regions reporting 99.98% availability over the past 24 hours.</p>
+          </div>
+        </div>
+        <div role="tabpanel" aria-labelledby="tab-requests" hidden="until-found">
+          <div class="p-6 space-y-2">
+            <h2 class="font-semibold">HTTP Traffic Summary</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">1.42M requests processed; 0.04% 5xx rate across edge workers.</p>
+          </div>
+        </div>
+        <div role="tabpanel" aria-labelledby="tab-latency" hidden="until-found">
+          <div class="p-6 space-y-2">
+            <h2 class="font-semibold">Percentile Breakdown</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">P50 responds in 18 ms; P95 completes in 74 ms globally.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const tabs = [...document.querySelectorAll('[role="tab"]')];
+      const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+
+      function activateTab(nextTab, moveFocus = false) {
+        tabs.forEach((tab, idx) => {
+          const isSelected = tab === nextTab;
+          tab.setAttribute('aria-selected', String(isSelected));
+          tab.tabIndex = isSelected ? 0 : -1;
+          const panel = panels[idx];
+          if (isSelected) {
+            panel.hidden = false;
+            panel.tabIndex = 0;
+          } else {
+            panel.hidden = 'until-found';
+            panel.removeAttribute('tabindex');
+          }
+        });
+        nextTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        if (moveFocus) nextTab.focus();
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activateTab(tab));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            activateTab(tabs[(idx + 1) % tabs.length], true);
+          } else if (e.key === 'ArrowLeft') {
+            activateTab(tabs[(idx - 1 + tabs.length) % tabs.length], true);
+          } else if (e.key === 'Home') {
+            activateTab(tabs[0], true);
+          } else if (e.key === 'End') {
+            activateTab(tabs[tabs.length - 1], true);
+          }
+        });
+      });
+
+      document.addEventListener('beforematch', (e) => {
+        const idx = panels.indexOf(e.target.closest('[role="tabpanel"]'));
+        if (idx !== -1) activateTab(tabs[idx]);
+      });
+    </script>
+  </body>
+</html>
