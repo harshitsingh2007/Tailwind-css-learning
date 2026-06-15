@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Responsive Data Table Demo</title>
+    <link rel="stylesheet" href="./output.css" />
+  </head>
+  <body class="min-h-dvh bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 px-4 py-12">
+    <main class="mx-auto max-w-4xl space-y-6">
+      <header class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Team Directory</h1>
+        <p class="text-slate-600 dark:text-slate-400">
+          Keyboard-focusable scroll region with sticky headers and stacked card fallback under narrow containers.
+        </p>
+      </header>
+
+      <div
+        tabindex="0"
+        role="region"
+        aria-labelledby="directory-caption"
+        class="table-wrapper rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs"
+      >
+        <table class="w-full text-left text-sm">
+          <caption id="directory-caption" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Active engineering roster
+          </caption>
+          <thead class="bg-slate-100 dark:bg-slate-800 text-xs uppercase text-slate-600 dark:text-slate-300">
+            <tr>
+              <th scope="col" class="px-4 py-3">Member</th>
+              <th scope="col" class="px-4 py-3">Role</th>
+              <th scope="col" class="px-4 py-3">Region</th>
+              <th scope="col" class="px-4 py-3">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+            <tr>
+              <th scope="row" class="px-4 py-3 font-semibold bg-white dark:bg-slate-900 whitespace-nowrap">Ananya Verma</th>
+              <td data-label="Role" class="px-4 py-3 whitespace-nowrap">Staff Frontend Engineer</td>
+              <td data-label="Region" class="px-4 py-3 whitespace-nowrap">ap-south-1</td>
+              <td data-label="Status" class="px-4 py-3 whitespace-nowrap">Active</td>
+            </tr>
+            <tr>
+              <th scope="row" class="px-4 py-3 font-semibold bg-white dark:bg-slate-900 whitespace-nowrap">Rohan Kapoor</th>
+              <td data-label="Role" class="px-4 py-3 whitespace-nowrap">Platform Architect</td>
+              <td data-label="Region" class="px-4 py-3 whitespace-nowrap">eu-central-1</td>
+              <td data-label="Status" class="px-4 py-3 whitespace-nowrap">Active</td>
+            </tr>
+            <tr>
+              <th scope="row" class="px-4 py-3 font-semibold bg-white dark:bg-slate-900 whitespace-nowrap">Meera Nair</th>
+              <td data-label="Role" class="px-4 py-3 whitespace-nowrap">Design Systems Lead</td>
+              <td data-label="Region" class="px-4 py-3 whitespace-nowrap">us-west-2</td>
+              <td data-label="Status" class="px-4 py-3 whitespace-nowrap">On Leave</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>
