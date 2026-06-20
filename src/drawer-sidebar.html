@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Navigation Drawer Demo</title>
+    <link rel="stylesheet" href="./output.css" />
+  </head>
+  <body class="min-h-dvh bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <header class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
+      <div class="mx-auto flex max-w-5xl items-center justify-between">
+        <button
+          type="button"
+          id="drawer-open"
+          aria-expanded="false"
+          aria-controls="nav-drawer"
+          class="rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800"
+        >
+          Open menu
+        </button>
+        <span class="font-bold tracking-tight">Console UI</span>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-12 space-y-3">
+      <h1 class="text-3xl font-bold tracking-tight">Slide-over Navigation Drawer</h1>
+      <p class="text-slate-600 dark:text-slate-400">
+        Modal <code class="rounded bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 text-sm">&lt;dialog&gt;</code> navigation drawer rendering in the top layer with automatic inert background and Escape dismissal.
+      </p>
+    </main>
+
+    <dialog
+      id="nav-drawer"
+      aria-label="Navigation drawer"
+      class="m-0 h-dvh max-h-none w-72 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 text-slate-900 dark:text-slate-100 shadow-2xl backdrop:bg-slate-950/60"
+    >
+      <nav class="flex h-full flex-col justify-between">
+        <div class="space-y-6">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-900 dark:text-slate-100">Workspace</span>
+            <button
+              type="button"
+              id="drawer-close"
+              autofocus
+              aria-label="Close navigation menu"
+              class="rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800"
+            >
+              Close
+            </button>
+          </div>
+          <ul class="space-y-1 text-sm font-medium">
+            <li><a href="#overview" class="block rounded-lg px-3 py-2 bg-sky-50 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300">Overview</a></li>
+            <li><a href="#deployments" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">Deployments</a></li>
+            <li><a href="#logs" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">Runtime Logs</a></li>
+            <li><a href="#settings" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">Team Settings</a></li>
+          </ul>
+        </div>
+        <p class="text-xs text-slate-500">Press Esc or click backdrop to dismiss.</p>
+      </nav>
+    </dialog>
+
+    <script>
+      const drawer = document.getElementById('nav-drawer');
+      const openBtn = document.getElementById('drawer-open');
+      const closeBtn = document.getElementById('drawer-close');
+
+      openBtn.addEventListener('click', () => {
+        drawer.showModal();
+        openBtn.setAttribute('aria-expanded', 'true');
+      });
+
+      closeBtn.addEventListener('click', () => drawer.close());
+
+      drawer.addEventListener('close', () => {
+        openBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      drawer.addEventListener('click', (event) => {
+        const rect = drawer.getBoundingClientRect();
+        if (event.clientX > rect.right || event.clientY > rect.bottom) {
+          drawer.close();
+        }
+      });
+    </script>
+  </body>
+</html>
