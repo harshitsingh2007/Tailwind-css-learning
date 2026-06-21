@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Alert Banners Demo</title>
+    <link rel="stylesheet" href="./output.css" />
+  </head>
+  <body class="min-h-dvh bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 px-4 py-12">
+    <main class="mx-auto max-w-2xl space-y-4">
+      <h1 class="text-3xl font-bold tracking-tight mb-6">Status &amp; Alert Banners</h1>
+
+      <div role="status" class="flex items-start gap-3 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 p-4 text-sm text-emerald-900 dark:text-emerald-200">
+        <span aria-hidden="true" class="font-bold">[OK]</span>
+        <div>
+          <p class="font-semibold">Production build deployed</p>
+          <p class="mt-0.5 text-emerald-800 dark:text-emerald-300">All edge routes verified with zero HTTP errors.</p>
+        </div>
+      </div>
+
+      <div role="status" class="flex items-start gap-3 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/60 p-4 text-sm text-amber-900 dark:text-amber-200">
+        <span aria-hidden="true" class="font-bold">[WARN]</span>
+        <div>
+          <p class="font-semibold">API rate limit nearing threshold</p>
+          <p class="mt-0.5 text-amber-800 dark:text-amber-300">Workspace quota is at 82% of the hourly allowance.</p>
+        </div>
+      </div>
+
+      <div role="alert" class="flex items-start gap-3 rounded-xl border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/60 p-4 text-sm text-rose-900 dark:text-rose-200">
+        <span aria-hidden="true" class="font-bold">[ERR]</span>
+        <div>
+          <p class="font-semibold">Webhook signature validation failed</p>
+          <p class="mt-0.5 text-rose-800 dark:text-rose-300">Rotate the signing secret in repository settings before retrying.</p>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
