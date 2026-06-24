@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Progress Steps Demo</title>
+    <link rel="stylesheet" href="./output.css" />
+  </head>
+  <body class="min-h-dvh bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 px-4 py-12">
+    <main class="mx-auto max-w-3xl space-y-6">
+      <header class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Account Onboarding Progress</h1>
+        <p class="text-slate-600 dark:text-slate-400">Ordered step indicator marking the active milestone with <code class="rounded bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 text-sm">aria-current="step"</code>.</p>
+      </header>
+
+      <nav aria-label="Setup steps">
+        <ol class="grid gap-4 md:grid-cols-3">
+          <li class="rounded-xl border border-emerald-400 dark:border-emerald-700 bg-white dark:bg-slate-900 p-4">
+            <p class="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">Step 1 · Done</p>
+            <p class="mt-1 font-semibold">Connect Repository</p>
+          </li>
+          <li aria-current="step" class="rounded-xl border-2 border-sky-500 bg-white dark:bg-slate-900 p-4 shadow-xs">
+            <p class="text-xs font-semibold uppercase tracking-wide text-sky-600 dark:text-sky-400">Step 2 · Current</p>
+            <p class="mt-1 font-semibold">Configure Environment</p>
+          </li>
+          <li class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 opacity-75">
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Step 3 · Pending</p>
+            <p class="mt-1 font-semibold">Verify Live Domain</p>
+          </li>
+        </ol>
+      </nav>
+    </main>
+  </body>
+</html>
