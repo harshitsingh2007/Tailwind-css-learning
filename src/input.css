@@ -38,4 +38,86 @@
   .motion-card:hover {
     transform: translateY(-2px);
   }
+
+  .accordion details::details-content {
+    transition: block-size 250ms ease-in-out, content-visibility 250ms ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+.accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.tab-trigger[role="tab"] {
+  position: relative;
+}
+
+.tab-trigger[aria-selected="true"] {
+  color: light-dark(var(--color-brand), var(--color-brand-dark));
+}
+
+.tab-trigger[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid currentColor;
+}
+
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(500px, 80vh);
+  container-type: inline-size;
+}
+
+.table-wrapper table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table-wrapper thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+.table-wrapper tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+}
+
+@container (width < 520px) {
+  .table-wrapper table,
+  .table-wrapper thead,
+  .table-wrapper tbody,
+  .table-wrapper tr,
+  .table-wrapper th,
+  .table-wrapper td {
+    display: block;
+  }
+
+  .table-wrapper thead {
+    display: none;
+  }
+
+  .table-wrapper tbody td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+  }
 }
