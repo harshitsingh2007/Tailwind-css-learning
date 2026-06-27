@@ -14,6 +14,15 @@ Collection of Tailwind CSS v4 layouts and responsive UI patterns compiled with `
 - `src/changelog-timeline.html` — Vertical release timeline
 - `src/empty-states.html` — Dashed empty-state card pattern
 - `src/footer-layout.html` — Multi-column responsive footer
+- `src/accordion-faq.html` — Native `<details>` disclosure FAQ with expand/collapse-all toggle
+- `src/modal-preview.html` — Modal `<dialog>` confirmation with safe initial focus and backdrop dismiss
+- `src/breadcrumbs.html` — Landmark breadcrumb trail with `aria-current="page"`
+- `src/tabs-layout.html` — Scrollable keyboard-navigable tablist with `hidden="until-found"` panels
+- `src/table-responsive.html` — Keyboard-scrollable table with sticky headers and `@container` fallback
+- `src/drawer-sidebar.html` — Top-layer slide-over navigation drawer built on `<dialog>`
+- `src/alert-banners.html` — Live status and alert notification banners
+- `src/badge-pills.html` — Status indicators and count pill tokens
+- `src/progress-steps.html` — Multi-step onboarding progress tracker with `aria-current="step"`
 
 ## Build CSS
 
